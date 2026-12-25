@@ -2,6 +2,8 @@
 
 # Amplify MCP server
 
+[![Amplify MCP server](https://mcprush.com/badge/amplify-mcp/card.svg)](https://mcprush.com/to/amplify-mcp?ref=badge)
+
 Make browser games from your AI agent. Describe a game, and Amplify builds a playable browser version in your Amplify account. Keep changing it by prompt, follow the build, preview it, and ask to publish it at its own address. Amplify builds web apps and websites the same way.
 
 This repository has no server code. It holds the connection config for Amplify's hosted MCP server, plus ready-made plugin and extension manifests for Claude Code, Cursor and Gemini CLI.
