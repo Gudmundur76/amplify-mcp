@@ -1,8 +1,8 @@
 {
   "name": "amplify",
   "displayName": "Amplify",
-  "version": "1.0.0",
-  "description": "Build, edit and preview browser games and web apps in your Amplify account from Claude Code. Connects to Amplify's hosted MCP server; you sign in with your Amplify account.",
+  "version": "1.0.1",
+  "description": "Build, edit and preview browser games, websites and web apps in your Amplify account. Connects to Amplify's hosted MCP server; you sign in with your Amplify account.",
   "author": {
     "name": "Amplify",
     "email": "hello@amplify.is",
