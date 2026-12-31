@@ -4,7 +4,9 @@
 
 Make browser games from your AI agent. Describe a game, and Amplify builds a playable browser version in your Amplify account. Keep changing it by prompt, follow the build, preview it, and ask to publish it at its own address. Amplify builds web apps and websites the same way.
 
-This repository has no server code. It holds the connection config for Amplify's hosted MCP server, plus ready-made plugin and extension manifests for Claude Code, Cursor and Gemini CLI.
+This repository has no server code. It holds the connection config for Amplify's hosted MCP server, plus ready-made plugin and extension manifests for Claude, Cursor and Gemini CLI.
+
+The plugin runs nothing on your computer. It only connects to `https://app.amplify.is/mcp`, and Amplify receives the tool calls your assistant makes there.
 
 | | |
 |---|---|
@@ -37,7 +39,7 @@ Then run `/mcp` and choose **amplify** to sign in.
 
 ### Claude (web and desktop)
 
-Settings → Connectors → Add custom connector. Name: `Amplify`, URL: `https://app.amplify.is/mcp`.
+On [claude.ai/plugins](https://claude.ai/plugins), choose **Add** → **Add custom connector**. Name: `Amplify`, URL: `https://app.amplify.is/mcp`.
 
 ### Cursor
 
@@ -104,7 +106,7 @@ Run `/mcp auth amplify` in Gemini CLI to sign in.
 
 ### Other clients
 
-Any MCP client that supports remote Streamable HTTP servers with OAuth can connect with just `https://app.amplify.is/mcp`. For a stdio-only client, use a bridge such as `npx -y mcp-remote https://app.amplify.is/mcp`.
+Any MCP client that supports remote Streamable HTTP servers with OAuth can connect with just `https://app.amplify.is/mcp`. For a stdio-only client, use a bridge such as [mcp-remote](https://www.npmjs.com/package/mcp-remote).
 
 ## Sign-in and consent
 
@@ -130,6 +132,8 @@ Building and editing spend credits from your own Amplify account. Every spending
 
 1. The agent calls `create_project`, `create_build` or `edit_project`. Nothing runs yet. Amplify answers `needs_confirmation` with the price and a single-use `confirmToken`.
 2. The agent shows you the price. Only after you agree does it call `confirm_action` with the token. A token works once, on that connection only, within 10 minutes.
+
+The first time a new connection wants to spend, the call also waits for your approval in the **Approvals** tab in Amplify. Approve it there and ask again.
 
 Spending also counts against the connection's daily credit cap. When the cap or your balance runs out, the call stops and says how much is needed and where to top up.
 
